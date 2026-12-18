@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint | Smart Hospital Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><span>CarePoint</span></div>
+    <p class="nav-label">MAIN MENU</p>
+    <nav>
+      <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#patients" data-page="patients"><span>♙</span> Patients</a>
+      <a class="nav-link" href="#appointments" data-page="appointments"><span>▣</span> Appointments</a>
+      <a class="nav-link" href="#doctors" data-page="doctors"><span>⚕</span> Doctors</a>
+      <a class="nav-link" href="#departments" data-page="departments"><span>▤</span> Departments</a>
+      <a class="nav-link" href="#beds" data-page="beds"><span>▥</span> Bed Management</a>
+      <a class="nav-link" href="#billing" data-page="billing"><span>₹</span> Billing</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">?</div><b>Need help?</b><p>Contact the system administrator for support.</p><button onclick="toast('Support request feature is a demo.')">Get support</button></div>
+      <div class="profile"><div class="avatar">AD</div><div><b>Admin User</b><small>Hospital Administrator</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">CarePoint <span>/</span> <b id="pageCrumb">Dashboard</b></div>
+      <div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" onclick="toast('You are all caught up!')">♧<i></i></button><div class="avatar small">AD</div></div>
+    </header>
+
+    <section class="page active-page" id="dashboard">
+      <div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h1>Hospital Dashboard</h1><p class="muted">Welcome back! Here's what's happening at your hospital today.</p></div><button class="primary-btn" onclick="openAppointment()">＋ New Appointment</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total Patients</span><span class="stat-icon blue">♙</span></div><h2 id="patientCount">1,284</h2><small class="positive">↑ 8.2% <span>from last month</span></small></article>
+        <article class="stat-card"><div class="stat-top"><span>Appointments</span><span class="stat-icon purple">▣</span></div><h2 id="appointmentCount">86</h2><small class="positive">↑ 12.5% <span>from last month</span></small></article>
+        <article class="stat-card"><div class="stat-top"><span>Available Beds</span><span class="stat-icon green">▥</span></div><h2>42 <small class="of">/ 120</small></h2><small class="neutral">35% occupancy available</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Doctors On Duty</span><span class="stat-icon orange">⚕</span></div><h2>24</h2><small class="neutral">Across 8 departments</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel schedule-panel"><div class="panel-heading"><div><h3>Today's Appointments</h3><p class="muted">Your upcoming patient visits</p></div><a href="#appointments" class="text-link" data-goto="appointments">View all →</a></div>
+          <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="dashboardAppointments">
+            <tr><td><div class="person"><div class="mini-avatar a1">RK</div><b>Rahul Kumar</b></div></td><td>Dr. Mehta</td><td>09:30 AM</td><td><span class="status confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="person"><div class="mini-avatar a2">PS</div><b>Priya Sharma</b></div></td><td>Dr. Gupta</td><td>10:15 AM</td><td><span class="status waiting">Waiting</span></td></tr>
+            <tr><td><div class="person"><div class="mini-avatar a3">AM</div><b>Amit Mishra</b></div></td><td>Dr. Khan</td><td>11:00 AM</td><td><span class="status confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="person"><div class="mini-avatar a4">NS</div><b>Neha Singh</b></div></td><td>Dr. Mehta</td><td>11:45 AM</td><td><span class="status cancelled">Cancelled</span></td></tr>
+          </tbody></table></div>
+        </article>
+        <article class="panel department-panel"><div class="panel-heading"><div><h3>Department Overview</h3><p class="muted">Patient distribution</p></div><button class="more-btn" onclick="toast('Department report is a demo.')">•••</button></div>
+          <div class="dept-row"><div class="dept-symbol cardiology">♡</div><div class="dept-info"><b>Cardiology</b><small>245 patients</small><div class="progress"><span style="width:78%"></span></div></div><strong>78%</strong></div>
+          <div class="dept-row"><div class="dept-symbol neuro">✥</div><div class="dept-info"><b>Neurology</b><small>186 patients</small><div class="progress purple-bar"><span style="width:62%"></span></div></div><strong>62%</strong></div>
+          <div class="dept-row"><div class="dept-symbol ortho">♧</div><div class="dept-info"><b>Orthopedics</b><small>154 patients</small><div class="progress orange-bar"><span style="width:49%"></span></div></div><strong>49%</strong></div>
+          <div class="dept-row"><div class="dept-symbol pediatrics">✿</div><div class="dept-info"><b>Pediatrics</b><small>112 patients</small><div class="progress green-bar"><span style="width:36%"></span></div></div><strong>36%</strong></div>
+        </article>
+      </div>
+      <div class="bottom-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Quick Actions</h3><p class="muted">Common hospital tasks</p></div></div><div class="quick-actions">
+          <button onclick="openAppointment()"><span class="qa-icon blue">＋</span><b>Book Appointment</b><small>Schedule a patient visit</small></button>
+          <button onclick="navigate('patients')"><span class="qa-icon purple">♙</span><b>Patient Records</b><small>View patient information</small></button>
+          <button onclick="navigate('beds')"><span class="qa-icon green">▥</span><b>Bed Availability</b><small>Manage hospital beds</small></button>
+          <button onclick="navigate('billing')"><span class="qa-icon orange">₹</span><b>Generate Bill</b><small>Manage patient payments</small></button>
+        </div></article>
+        <article class="emergency-card"><div class="emergency-symbol">✚</div><div><p>EMERGENCY SERVICES</p><h3>Emergency Department</h3><span>24/7 emergency care available</span></div><button onclick="toast('Emergency desk: Please contact your local emergency number in a real emergency.')">View details →</button></article>
+      </div>
+    </section>
+
+    <section class="page" id="patients">
+      <div class="welcome-row"><div><p class="eyebrow">HOSPITAL RECORDS</p><h1>Patients</h1><p class="muted">Manage patient information and records.</p></div><button class="primary-btn" onclick="openPatient()">＋ Add Patient</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Patient Directory</h3><p class="muted">Registered patients</p></div><input class="search" id="patientSearch" placeholder="Search patients..." oninput="filterPatients()"></div>
+      <div class="table-wrap"><table><thead><tr><th>PATIENT ID</th><th>NAME</th><th>AGE</th><th>GENDER</th><th>PHONE</th><th>DEPARTMENT</th></tr></thead><tbody id="patientRows">
+        <tr><td>#PT-1001</td><td><b>Rahul Kumar</b></td><td>32</td><td>Male</td><td>98765 43210</td><td>Cardiology</td></tr>
+        <tr><td>#PT-1002</td><td><b>Priya Sharma</b></td><td>27</td><td>Female</td><td>98765 12340</td><td>Neurology</td></tr>
+        <tr><td>#PT-1003</td><td><b>Amit Mishra</b></td><td>45</td><td>Male</td><td>98765 67890</td><td>Orthopedics</td></tr>
+      </tbody></table></div></div>
+    </section>
+
+    <section class="page" id="appointments">
+      <div class="welcome-row"><div><p class="eyebrow">SCHEDULING</p><h1>Appointments</h1><p class="muted">Create and manage patient appointments.</p></div><button class="primary-btn" onclick="openAppointment()">＋ New Appointment</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Appointment List</h3><p class="muted">All scheduled visits</p></div><span class="status confirmed">Live demo data</span></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="appointmentRows"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="doctors">
+      <div class="welcome-row"><div><p class="eyebrow">OUR MEDICAL TEAM</p><h1>Doctors</h1><p class="muted">Meet the specialists at CarePoint Hospital.</p></div></div>
+      <div class="doctor-grid">
+        <article class="doctor-card"><div class="doctor-avatar doc1">👨‍⚕️</div><h3>Dr. Arjun Mehta</h3><p>Cardiologist</p><span>12 years experience</span><div class="doctor-foot"><b>Available</b><small>09:00 AM – 02:00 PM</small></div></article>
+        <article class="doctor-card"><div class="doctor-avatar doc2">👩‍⚕️</div><h3>Dr. Sneha Gupta</h3><p>Neurologist</p><span>9 years experience</span><div class="doctor-foot"><b>Available</b><small>10:00 AM – 04:00 PM</small></div></article>
+        <article class="doctor-card"><div class="doctor-avatar doc3">👨‍⚕️</div><h3>Dr. Imran Khan</h3><p>Orthopedic Surgeon</p><span>15 years experience</span><div class="doctor-foot"><b>Available</b><small>11:00 AM – 05:00 PM</small></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="departments">
+      <div class="welcome-row"><div><p class="eyebrow">CARE UNITS</p><h1>Departments</h1><p class="muted">Hospital departments and their services.</p></div></div>
+      <div class="doctor-grid department-cards">
+        <article class="doctor-card"><div class="dept-symbol cardiology large">♡</div><h3>Cardiology</h3><p>Heart and cardiovascular care</p><span>6 specialists · 18 beds</span></article>
+        <article class="doctor-card"><div class="dept-symbol neuro large">✥</div><h3>Neurology</h3><p>Brain and nervous system care</p><span>4 specialists · 14 beds</span></article>
+        <article class="doctor-card"><div class="dept-symbol ortho large">♧</div><h3>Orthopedics</h3><p>Bone, joint and muscle care</p><span>5 specialists · 22 beds</span></article>
+        <article class="doctor-card"><div class="dept-symbol pediatrics large">✿</div><h3>Pediatrics</h3><p>Medical care for children</p><span>4 specialists · 16 beds</span></article>
+      </div>
+    </section>
+
+    <section class="page" id="beds">
+      <div class="welcome-row"><div><p class="eyebrow">FACILITY MANAGEMENT</p><h1>Bed Management</h1><p class="muted">Monitor ward capacity and bed availability.</p></div></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-top">Total Beds<span class="stat-icon blue">▥</span></div><h2>120</h2><small class="neutral">Across all wards</small></article><article class="stat-card"><div class="stat-top">Occupied Beds<span class="stat-icon orange">▥</span></div><h2>78</h2><small class="neutral">65% occupancy</small></article><article class="stat-card"><div class="stat-top">Available Beds<span class="stat-icon green">✓</span></div><h2>42</h2><small class="positive">Ready for admission</small></article></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Ward Availability</h3><p class="muted">Bed status by department</p></div></div><div class="table-wrap"><table><thead><tr><th>WARD</th><th>TOTAL BEDS</th><th>OCCUPIED</th><th>AVAILABLE</th><th>OCCUPANCY</th></tr></thead><tbody><tr><td>General Ward</td><td>50</td><td>32</td><td>18</td><td>64%</td></tr><tr><td>ICU</td><td>20</td><td>16</td><td>4</td><td>80%</td></tr><tr><td>Cardiology</td><td>18</td><td>12</td><td>6</td><td>67%</td></tr><tr><td>Pediatrics</td><td>16</td><td>8</td><td>8</td><td>50%</td></tr><tr><td>Orthopedics</td><td>16</td><td>10</td><td>6</td><td>63%</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="billing">
+      <div class="welcome-row"><div><p class="eyebrow">FINANCE</p><h1>Billing</h1><p class="muted">Review sample invoices and payment status.</p></div><button class="primary-btn" onclick="toast('New billing form can be connected to a backend.')">＋ Create Invoice</button></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Recent Invoices</h3><p class="muted">Sample billing records</p></div></div><div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>PATIENT</th><th>DATE</th><th>AMOUNT</th><th>PAYMENT</th></tr></thead><tbody><tr><td>#INV-2401</td><td>Rahul Kumar</td><td>30 Oct 2026</td><td>₹2,500</td><td><span class="status confirmed">Paid</span></td></tr><tr><td>#INV-2402</td><td>Priya Sharma</td><td>30 Oct 2026</td><td>₹1,800</td><td><span class="status waiting">Pending</span></td></tr><tr><td>#INV-2403</td><td>Amit Mishra</td><td>29 Oct 2026</td><td>₹3,200</td><td><span class="status confirmed">Paid</span></td></tr></tbody></table></div></div>
+    </section>
+    <footer>© 2026 CarePoint Hospital Management System <span>Academic project demo · Sample data only</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="appointmentModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">SCHEDULING</p><h2>Book Appointment</h2></div><button class="close-btn" onclick="closeModal('appointmentModal')">×</button></div><form id="appointmentForm"><label>Patient name<input name="patient" required placeholder="Enter patient name"></label><div class="form-row"><label>Doctor<select name="doctor" required><option value="">Select doctor</option><option>Dr. Arjun Mehta</option><option>Dr. Sneha Gupta</option><option>Dr. Imran Khan</option></select></label><label>Date<input type="date" name="date" required></label></div><div class="form-row"><label>Time<input type="time" name="time" required></label><label>Department<select name="department"><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option></select></label></div><button class="primary-btn full-btn" type="submit">Confirm Appointment</button></form></div></div>
+
+  <div class="modal-backdrop" id="patientModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">REGISTRATION</p><h2>Add Patient</h2></div><button class="close-btn" onclick="closeModal('patientModal')">×</button></div><form id="patientForm"><label>Patient name<input name="name" required placeholder="Enter full name"></label><div class="form-row"><label>Age<input name="age" type="number" min="0" max="120" required></label><label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label></div><label>Phone<input name="phone" required placeholder="Phone number"></label><label>Department<select name="department"><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option></select></label><button class="primary-btn full-btn" type="submit">Save Patient</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
